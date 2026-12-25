@@ -1,0 +1,25 @@
+# =====================================================================
+# CyberSeva Configuration Template (DO NOT commit real secrets!)
+# Copy to config.properties or pass via environment variables:
+#   CYBERSEVA_DB_URL, CYBERSEVA_DB_USER, CYBERSEVA_DB_PASSWORD,
+#   CYBERSEVA_UPLOAD_DIR, CYBERSEVA_RETENTION_DAYS, CYBERSEVA_COOKIE_SECURE
+# =====================================================================
+
+db.url=jdbc:mysql://localhost:3306/cyberseva?useSSL=false&allowPublicKeyRetrieval=true&serverTimezone=Asia/Kolkata
+db.username=cyberseva_app
+db.password=CHANGE_ME_STRONG_PASSWORD
+db.pool.maxSize=10
+db.pool.minIdle=2
+
+# Directory OUTSIDE the web application root for uploaded customer documents
+upload.baseDir=C:/cyberseva-storage
+upload.maxFileSizeBytes=5242880
+upload.retentionDaysAfterCompletion=30
+upload.documentAccessDays=45
+
+# Set true in HTTPS production deployments
+security.cookie.secure=false
+security.bcrypt.cost=12
+security.login.maxAttempts=5
+security.login.lockMinutes=15
+security.login.ipMaxAttempts=15

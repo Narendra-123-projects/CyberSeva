@@ -1,0 +1,93 @@
+<%@ page contentType="text/html;charset=UTF-8" language="java" %>
+<%@ taglib prefix="c" uri="jakarta.tags.core" %>
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title><c:out value="${pageTitle != null ? pageTitle : 'CyberSeva'}" /> | Secure Cyber Café Service Platform</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css"
+          rel="stylesheet"
+          crossorigin="anonymous">
+    <link href="<c:url value='/assets/css/style.css'/>" rel="stylesheet">
+</head>
+<body>
+<div class="cs-disclaimer-bar">
+    <div class="container text-center">
+        <strong>Notice:</strong> CyberSeva manages assisted service requests through registered cyber cafés.
+        It does <strong>not</strong> directly submit applications to government portals.
+    </div>
+</div>
+<nav class="navbar navbar-expand-lg cs-navbar navbar-dark">
+    <div class="container">
+        <a class="navbar-brand" href="<c:url value='/home'/>">CyberSeva</a>
+        <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#mainNav"
+                aria-controls="mainNav" aria-expanded="false" aria-label="Toggle navigation">
+            <span class="navbar-toggler-icon"></span>
+        </button>
+        <div class="collapse navbar-collapse" id="mainNav">
+            <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+                <li class="nav-item"><a class="nav-link" href="<c:url value='/services'/>">Services</a></li>
+                <c:if test="${sessionScope.authUserRole == 'CUSTOMER'}">
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/customer/dashboard'/>">Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/customer/requests/new'/>">New Request</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/customer/requests'/>">My Requests</a></li>
+                </c:if>
+                <c:if test="${sessionScope.authUserRole == 'CAFE_OWNER'}">
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/cafe/dashboard'/>">Café Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/cafe/requests'/>">Assigned Requests</a></li>
+                </c:if>
+                <c:if test="${sessionScope.authUserRole == 'ADMIN'}">
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/dashboard'/>">Admin Dashboard</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/cafes'/>">Cafés</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/services'/>">Manage Services</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/requests'/>">Requests</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/customers'/>">Customers</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/acknowledgements'/>">Acknowledgements</a></li>
+                    <li class="nav-item"><a class="nav-link" href="<c:url value='/admin/logs'/>">Audit Logs</a></li>
+                </c:if>
+            </ul>
+            <ul class="navbar-nav align-items-lg-center gap-lg-2">
+                <c:choose>
+                    <c:when test="${not empty sessionScope.authUserId}">
+                        <li class="nav-item"><span class="cs-role-pill"><c:out value="${sessionScope.authUserRole}"/></span></li>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/notifications'/>">Notifications</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/profile'/>">Profile</a></li>
+                        <li class="nav-item">
+                            <form method="post" action="<c:url value='/logout'/>" class="d-inline">
+                                <input type="hidden" name="_csrf" value="<c:out value='${csrfToken}'/>">
+                                <button type="submit" class="btn btn-outline-light btn-sm">Logout</button>
+                            </form>
+                        </li>
+                    </c:when>
+                    <c:otherwise>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/login?portal=customer'/>">Customer Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/cafe-register'/>">Register Café</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/login?portal=cafe'/>">Café Login</a></li>
+                        <li class="nav-item"><a class="nav-link" href="<c:url value='/login?portal=admin'/>">Admin</a></li>
+                        <li class="nav-item"><a class="btn btn-light btn-sm text-primary fw-semibold" href="<c:url value='/register'/>">Sign Up</a></li>
+                    </c:otherwise>
+                </c:choose>
+            </ul>
+        </div>
+    </div>
+</nav>
+<main class="cs-main">
+<div class="container py-4">
+    <c:if test="${not empty flashSuccess}">
+        <div class="alert alert-success alert-dismissible fade show" role="alert">
+            <c:out value="${flashSuccess}"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </c:if>
+    <c:if test="${not empty flashError}">
+        <div class="alert alert-danger alert-dismissible fade show" role="alert">
+            <c:out value="${flashError}"/>
+            <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+        </div>
+    </c:if>
+    <c:if test="${not empty errorMessage}">
+        <div class="alert alert-danger" role="alert">
+            <c:out value="${errorMessage}"/>
+        </div>
+    </c:if>
